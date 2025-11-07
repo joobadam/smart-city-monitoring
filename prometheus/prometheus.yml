@@ -1,0 +1,24 @@
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: traffic-sensors
+    static_configs:
+      - targets:
+          - traffic-sensor:8001
+
+  - job_name: temperature-sensors
+    static_configs:
+      - targets:
+          - temperature-sensor:8002
+
+  - job_name: airquality-sensors
+    static_configs:
+      - targets:
+          - airquality-sensor:8003
+
+  - job_name: lights-sensors
+    static_configs:
+      - targets:
+          - lights-sensor:8004
+

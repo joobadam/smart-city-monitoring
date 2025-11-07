@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+*.pyo
+.env
+*.log
+data/
+grafana/data/
+prometheus/data/
+

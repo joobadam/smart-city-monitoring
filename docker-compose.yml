@@ -1,0 +1,55 @@
+version: '3.8'
+
+services:
+  traffic-sensor:
+    build: ./sensors/traffic
+    ports:
+      - "8001:8001"
+    networks:
+      - monitoring
+
+  temperature-sensor:
+    build: ./sensors/temperature
+    ports:
+      - "8002:8002"
+    networks:
+      - monitoring
+
+  airquality-sensor:
+    build: ./sensors/airquality
+    ports:
+      - "8003:8003"
+    networks:
+      - monitoring
+
+  lights-sensor:
+    build: ./sensors/lights
+    ports:
+      - "8004:8004"
+    networks:
+      - monitoring
+
+  prometheus:
+    image: prom/prometheus:latest
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    networks:
+      - monitoring
+
+  grafana:
+    image: grafana/grafana:latest
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    volumes:
+      - ./grafana/datasources:/etc/grafana/provisioning/datasources:ro
+    networks:
+      - monitoring
+
+networks:
+  monitoring:
+    driver: bridge
+
